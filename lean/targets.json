@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "1a81b1a0057675d70d481bc166622060c53fc29c900ae1a42b7936033866ac21",
-      "source": {
-        "revision": "ba044caddebaa392b61a017549d834b502bf5a00",
-        "path": "README.md",
-        "sha256": "4f72c3cbda3dbbc80210032d9480ed10724a32be34427513c54f3225ea224eb5",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "Scott R. Shannon, OEIS A392530, revision twenty-eight, lines five and six, parity of the totals and terms after the initial one.",
-        "prior_credit": "Scott R. Shannon gave the parity argument in the first comment on February 21, 2026. The prescribed first term has product one. His second term eight begins the even products."
-      },
       "reading": {
         "en": {
           "statement": "For every $n\\ge2$, the product $P_n$ is even, the sum $S_n$ is odd and the term $a(n)$ is even.",
@@ -35,7 +23,43 @@
           "title": "Shannon 的和与积互素且均非素数的数列为何从第二项起全是偶数",
           "value": "从第二项开始，核对每一步的积、和以及所选项的奇偶性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At index one the product is one. The rule gives eight at index two. The stated parity of subsequent terms applies from index three on, with eight accounting for the second position.",
+        "correspondence": {
+          "conclusion": "From the second term onward the product and term are even and the sum is odd.",
+          "correspondence": "Reversal of the list preserves sum, product and membership. Eight works at the second step. For any later prefix let a prime exceed its sum plus its product plus two. Subtract the sum from the square of this prime to obtain an unused candidate larger than every earlier term. The new sum is a prime square. Neither the old product nor the candidate is divisible by this prime. The new product is composite since both factors exceed one. Thus eligible choices exist. The infimum selects their least member. A positive prefix always has a head, so the default zero is never queried. The three remainder tests say exactly that the product is even, the sum odd and the term even. The second term is the initial even factor. The first sum is odd. Each later term is the increment of the sum.",
+          "definitions": "Positive integers index the terms. All candidates are positive integers, regardless of parity. A list stores a prefix with its newest element first. Its sum and product include every item of the prefix.",
+          "hypotheses": "Set $a(1)=1$ and for $j\\ge1$ write\n$$S_j=\\sum_{i=1}^j a(i),\\qquad P_j=\\prod_{i=1}^j a(i).$$\nFor each $n\\ge2$, take $a(n)$ to be the least positive integer $k$ absent from $a(1),\\ldots,a(n-1)$ such that\n$$\\gcd(S_{n-1}+k,P_{n-1}k)=1$$\nand neither $S_{n-1}+k$ nor $P_{n-1}k$ is prime. Both quantities include the candidate. The search ranges over all unused positive integers.",
+          "reviewer": "site-review-RIFHdOSo3hHMtw4sUnErDJzIrn2W_jdBSDIJciIvinE",
+          "scope": "At index one the product is one. The rule gives eight at index two. The stated parity of subsequent terms applies from index three on, with eight accounting for the second position.",
+          "source_statement": "For every $n\\ge2$, the product $P_n$ is even, the sum $S_n$ is odd and the term $a(n)$ is even."
+        },
+        "dependencies": "Natural numbers, finite lists, addition, membership, recursion, multiplication, gcd, primality, parity, existence of arbitrarily large primes and the infimum of a nonempty set of natural numbers.",
+        "domains": "Positive integers index the terms. All candidates are positive integers, regardless of parity. A list stores a prefix with its newest element first. Its sum and product include every item of the prefix.",
+        "evidence": {
+          "audit_sha256": "bc24a1729fd9e9c2d6fead845424d41e2b83eab5f8b0eac77db506afafd05096",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d10b59861dddf567203e023ae0a061180cc1274ed2a40b5d88f4284846c829e"
+        },
+        "nonvacuity": "The second step has product eight and sum nine. The next has product one hundred and twenty-eight and sum twenty-five. The claim ranges over every later step too.",
+        "preparer": "site-publication-ba044caddebaa392b61a017549d834b502bf5a00",
+        "reviewer": "site-review-RIFHdOSo3hHMtw4sUnErDJzIrn2W_jdBSDIJciIvinE",
+        "source_sha256": "4f72c3cbda3dbbc80210032d9480ed10724a32be34427513c54f3225ea224eb5",
+        "target_digest": "1a81b1a0057675d70d481bc166622060c53fc29c900ae1a42b7936033866ac21"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A392530, revision twenty-eight, lines five and six, parity of the totals and terms after the initial one.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon gave the parity argument in the first comment on February 21, 2026. The prescribed first term has product one. His second term eight begins the even products.",
+        "revision": "ba044caddebaa392b61a017549d834b502bf5a00",
+        "sha256": "4f72c3cbda3dbbc80210032d9480ed10724a32be34427513c54f3225ea224eb5"
+      },
+      "state": "ready",
+      "target_digest": "1a81b1a0057675d70d481bc166622060c53fc29c900ae1a42b7936033866ac21"
     }
   }
 }
