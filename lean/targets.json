@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-074332-7136-ShannonCoprimeNonprimeParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "1a81b1a0057675d70d481bc166622060c53fc29c900ae1a42b7936033866ac21",
+      "source": {
+        "revision": "ba044caddebaa392b61a017549d834b502bf5a00",
+        "path": "README.md",
+        "sha256": "4f72c3cbda3dbbc80210032d9480ed10724a32be34427513c54f3225ea224eb5",
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A392530, revision twenty-eight, lines five and six, parity of the totals and terms after the initial one.",
+        "prior_credit": "Scott R. Shannon gave the parity argument in the first comment on February 21, 2026. The prescribed first term has product one. His second term eight begins the even products."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $n\\ge2$, the product $P_n$ is even, the sum $S_n$ is odd and the term $a(n)$ is even.",
+          "title": "Why every term after the first in Shannon’s sequence is even",
+          "value": "Check the parity of every product, sum and term starting at the second position."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge2$，积 $P_n$ 为偶数，和 $S_n$ 为奇数，且第 $n$ 项 $a(n)$ 为偶数。",
+          "title": "Shannon 的和与积互素且均非素数的数列为何从第二项起全是偶数",
+          "value": "从第二项开始，核对每一步的积、和以及所选项的奇偶性。"
+        }
+      }
+    }
+  }
 }
