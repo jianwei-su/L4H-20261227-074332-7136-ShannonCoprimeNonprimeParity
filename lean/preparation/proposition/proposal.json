@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1) = 1",
+      "id": "seed",
+      "lean_fragment": "| 1 => [1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest unused number",
+      "id": "minimum",
+      "lean_fragment": "sInf {k : ℕ | 1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "unused number",
+      "id": "unused",
+      "lean_fragment": "k ∉ xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(1) + ... + a(n)",
+      "id": "sum",
+      "lean_fragment": "xs.sum + k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(1) * ... * a(n)",
+      "id": "product",
+      "lean_fragment": "xs.prod * k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is coprime to the product",
+      "id": "coprime",
+      "lean_fragment": "Nat.Coprime (xs.sum + k) (xs.prod * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both the sum and product are nonprime",
+      "id": "nonprime",
+      "lean_fragment": "¬ Nat.Prime (xs.sum + k) ∧ ¬ Nat.Prime (xs.prod * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for n > 1",
+      "id": "update",
+      "lean_fragment": "shannonNext xs :: xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "beyond a(2)",
+      "id": "index",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "product is always even",
+      "id": "evenproduct",
+      "lean_fragment": "(shannonPrefix n).prod % 2 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sum of all terms is odd",
+      "id": "oddsum",
+      "lean_fragment": "(shannonPrefix n).sum % 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must also be even",
+      "id": "eventerm",
+      "lean_fragment": "shannonTerm n % 2 = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ba044caddebaa392b61a017549d834b502bf5a00",
+  "reading": {
+    "en": {
+      "contribution": "Check the parity of every product, sum and term starting at the second position.",
+      "credit": "Scott R. Shannon gave the parity argument in the first comment on February 21, 2026. The prescribed first term has product one. His second term eight begins the even products.",
+      "motivation": "After the first term the search can skip every odd candidate. The product and the sum explain why.",
+      "statement": "For every $n\\ge2$, the product $P_n$ is even, the sum $S_n$ is odd and the term $a(n)$ is even.",
+      "title": "Why every term after the first in Shannon’s sequence is even"
+    },
+    "zh": {
+      "contribution": "从第二项开始，核对每一步的积、和以及所选项的奇偶性。",
+      "credit": "Scott R. Shannon 于 2026 年 2 月 21 日在第一条评论中给出奇偶性论证。仅有首项时积为一，从第二项八开始积为偶数。",
+      "motivation": "首项之后，每步查找都可以跳过奇数。原因在于和与积的奇偶性。",
+      "statement": "对每个 $n\\ge2$，积 $P_n$ 为偶数，和 $S_n$ 为奇数，且第 $n$ 项 $a(n)$ 为偶数。",
+      "title": "Shannon 的和与积互素且均非素数的数列为何从第二项起全是偶数"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-074332-7136-ShannonCoprimeNonprimeParity",
+  "review_scope": {
+    "boundary_cases": "At index one the product is one. The rule gives eight at index two. The stated parity of subsequent terms applies from index three on, with eight accounting for the second position.",
+    "correspondence": {
+      "conclusion": "From the second term onward the product and term are even and the sum is odd.",
+      "correspondence": "Reversal of the list preserves sum, product and membership. Eight works at the second step. For any later prefix let a prime exceed its sum plus its product plus two. Subtract the sum from the square of this prime to obtain an unused candidate larger than every earlier term. The new sum is a prime square. Neither the old product nor the candidate is divisible by this prime. The new product is composite since both factors exceed one. Thus eligible choices exist. The infimum selects their least member. A positive prefix always has a head, so the default zero is never queried. The three remainder tests say exactly that the product is even, the sum odd and the term even. The second term is the initial even factor. The first sum is odd. Each later term is the increment of the sum.",
+      "definitions": "Positive integers index the terms. All candidates are positive integers, regardless of parity. A list stores a prefix with its newest element first. Its sum and product include every item of the prefix.",
+      "hypotheses": "Set $a(1)=1$ and for $j\\ge1$ write\n$$S_j=\\sum_{i=1}^j a(i),\\qquad P_j=\\prod_{i=1}^j a(i).$$\nFor each $n\\ge2$, take $a(n)$ to be the least positive integer $k$ absent from $a(1),\\ldots,a(n-1)$ such that\n$$\\gcd(S_{n-1}+k,P_{n-1}k)=1$$\nand neither $S_{n-1}+k$ nor $P_{n-1}k$ is prime. Both quantities include the candidate. The search ranges over all unused positive integers.",
+      "reviewer": "site-review-RIFHdOSo3hHMtw4sUnErDJzIrn2W_jdBSDIJciIvinE",
+      "scope": "At index one the product is one. The rule gives eight at index two. The stated parity of subsequent terms applies from index three on, with eight accounting for the second position.",
+      "source_statement": "For every $n\\ge2$, the product $P_n$ is even, the sum $S_n$ is odd and the term $a(n)$ is even."
+    },
+    "dependencies": "Natural numbers, finite lists, addition, membership, recursion, multiplication, gcd, primality, parity, existence of arbitrarily large primes and the infimum of a nonempty set of natural numbers.",
+    "domains": "Positive integers index the terms. All candidates are positive integers, regardless of parity. A list stores a prefix with its newest element first. Its sum and product include every item of the prefix.",
+    "nonvacuity": "The second step has product eight and sum nine. The next has product one hundred and twenty-eight and sum twenty-five. The claim ranges over every later step too.",
+    "preparer": "site-publication-ba044caddebaa392b61a017549d834b502bf5a00",
+    "reviewer": "site-review-RIFHdOSo3hHMtw4sUnErDJzIrn2W_jdBSDIJciIvinE",
+    "source_sha256": "4f72c3cbda3dbbc80210032d9480ed10724a32be34427513c54f3225ea224eb5",
+    "target_digest": "1a81b1a0057675d70d481bc166622060c53fc29c900ae1a42b7936033866ac21"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott R. Shannon"
+    ],
+    "locator": "Scott R. Shannon, OEIS A392530, revision twenty-eight, lines five and six, parity of the totals and terms after the initial one.",
+    "path": "README.md",
+    "prior_credit": "Scott R. Shannon gave the parity argument in the first comment on February 21, 2026. The prescribed first term has product one. His second term eight begins the even products.",
+    "revision": "ba044caddebaa392b61a017549d834b502bf5a00",
+    "sha256": "4f72c3cbda3dbbc80210032d9480ed10724a32be34427513c54f3225ea224eb5"
+  },
+  "source_digest": "4f72c3cbda3dbbc80210032d9480ed10724a32be34427513c54f3225ea224eb5",
+  "sources": {
+    "README.md": {
+      "sha256": "4f72c3cbda3dbbc80210032d9480ed10724a32be34427513c54f3225ea224eb5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Order.Lattice.Nat\n\nnoncomputable def shannonNext (xs : List ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ k ∉ xs ∧\n    Nat.Coprime (xs.sum + k) (xs.prod * k) ∧\n    ¬ Nat.Prime (xs.sum + k) ∧ ¬ Nat.Prime (xs.prod * k)}\n\nnoncomputable def shannonPrefix : ℕ → List ℕ\n  | 0 => []\n  | 1 => [1]\n  | n + 2 =>\n    let xs := shannonPrefix (n + 1)\n    shannonNext xs :: xs\n\nnoncomputable def shannonTerm (n : ℕ) : ℕ :=\n  (shannonPrefix n).headD 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (shannonPrefix n).prod % 2 = 0 ∧ (shannonPrefix n).sum % 2 = 1 ∧ shannonTerm n % 2 = 0\n",
+    "state": "preparing",
+    "target_digest": "1a81b1a0057675d70d481bc166622060c53fc29c900ae1a42b7936033866ac21"
+  },
+  "target_id": "proposition"
+}
